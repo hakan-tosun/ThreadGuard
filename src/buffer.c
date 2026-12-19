@@ -33,6 +33,7 @@ static void report_pthread(size_t who, const char *what, int rc) {
     worker_error();
 }
 
+/* Önce isteği izleyiciye bildiririz. İlk deneme meşgul dönerse beklemeyi ölçeriz. */
 static bool lock_buffer(size_t who, int b) {
     Buffer *q = &buffers[b];
     uint64_t start = now_ns();
@@ -98,6 +99,7 @@ fail:
     return false;
 }
 
+/* Kapanışta hem boş hem dolu tamponlarda uyuyan çalışanlar durdurma bayrağını tekrar okumalıdır. */
 void buffers_wake(void) {
     for (int b = A; b <= B; ++b) {
         Buffer *q = &buffers[b];
@@ -125,6 +127,7 @@ void buffers_destroy(void) {
     active_config = NULL;
 }
 
+/* Koşul beklemesi mutex kilidini geçici bırakır. İzleyicide sahiplik de aynı sırayla güncellenir. */
 static bool wait_condition(size_t who, int b, Buffer *q, bool empty) {
     uint64_t start = now_ns();
     track(who, b, empty ? EMPTY_WAIT : FULL_WAIT);
@@ -142,6 +145,7 @@ static bool wait_condition(size_t who, int b, Buffer *q, bool empty) {
     return true;
 }
 
+/* Uyanınca başka üretici kalan yeri almış olabilir. Kapasiteyi kilit altında yeniden sınarız. */
 bool put_item(size_t who, int b, int value) {
     if (!initialized || (b != A && b != B) || !buffers[b].capacity) return false;
     Buffer *q = &buffers[b];
@@ -161,6 +165,7 @@ bool put_item(size_t who, int b, int value) {
     return unlock_buffer(who, b);
 }
 
+/* FIFO başını ilerletip boşalan yer için bir üreticiyi uyandırırız. */
 bool take_item(size_t who, int b, int *value) {
     if (!initialized || (b != A && b != B) || !value || !buffers[b].capacity) return false;
     Buffer *q = &buffers[b];
@@ -210,6 +215,7 @@ static bool demo_acquire(size_t who, int b, bool timed) {
     return false;
 }
 
+/* İki taraf ilk kilidi almadan ikinci istek başlamaz. Süre sınırları kapanışta sonsuz beklemeyi önler. */
 void demo_locks(size_t who, int first) {
     if (!initialized || (first != A && first != B) || stopping()) return;
     if (!active_config || who >= active_config->count) return;

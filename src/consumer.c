@@ -11,6 +11,7 @@ void *consumer(void *arg) {
         return NULL;
     }
     const Worker *worker = &task->cfg->workers[task->index];
+    /* Yalnız deney 3 için seçilen iki aktarıcı, normal döngüye girmeden önce ters kilit sırasını dener. */
     if (task->demo && worker->output != NONE) {
         if (!strcmp(worker->id, "C1") && worker->input == A && worker->output == B)
             demo_locks(task->index, A);
@@ -26,6 +27,7 @@ void *consumer(void *arg) {
             }
             break;
         }
+        /* Kaynak kilidi çıkarma sırasında bırakıldı. İşleme ve hedefe yazma kaynak tamponu kilitlemez. */
         if (!pause_ms(worker->ms)) break;
         if (worker->output != NONE && !put_item(task->index, worker->output, value)) {
             if (!stopping()) {
