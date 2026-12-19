@@ -1,0 +1,28 @@
+==3239== Memcheck, a memory error detector
+==3239== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==3239== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==3239== Command: ./simulator results/check-C8Jdbo/demo.txt results/check-C8Jdbo/demo.log results/check-C8Jdbo/demo.csv --demo
+==3239== 
+KİLİTLENME (DEADLOCK): C1 -> [B] -> C2 -> [A] -> C1
+
+=== Performans Özeti ===
+Süre (sn)          : 3.001
+Toplam üretim      : 52
+Toplam tüketim     : 47
+Verim (öğe/sn)     : 15.659
+Toplam bekleme     : 114
+Toplam bloke (ms)  : 21175.362
+Ort. bekleme (ms)  : 185.749
+Deadlock sayısı    : 1
+Deadlock / dk      : 19.991
+========================
+results/check-C8Jdbo/demo.txt tamamlandı (9 çalışan). Sonuç: results/check-C8Jdbo/demo.csv
+==3239== 
+==3239== HEAP SUMMARY:
+==3239==     in use at exit: 0 bytes in 0 blocks
+==3239==   total heap usage: 29 allocs, 29 frees, 26,420 bytes allocated
+==3239== 
+==3239== All heap blocks were freed -- no leaks are possible
+==3239== 
+==3239== For lists of detected and suppressed errors, rerun with: -s
+==3239== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

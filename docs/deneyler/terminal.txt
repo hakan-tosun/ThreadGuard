@@ -1,0 +1,67 @@
+Günlükler ölçüm sırasında /tmp altında tutulur.
+
+=== Performans Özeti ===
+Süre (sn)          : 60.000
+Toplam üretim      : 11281
+Toplam tüketim     : 11281
+Verim (öğe/sn)     : 188.016
+Toplam bekleme     : 2619
+Toplam bloke (ms)  : 1554.524
+Ort. bekleme (ms)  : 0.594
+Deadlock sayısı    : 0
+Deadlock / dk      : 0.000
+========================
+configs/experiment1.txt tamamlandı (4 çalışan). Sonuç: results/run-VFEYok/1.csv
+
+=== Performans Özeti ===
+Süre (sn)          : 60.000
+Toplam üretim      : 55833
+Toplam tüketim     : 55827
+Verim (öğe/sn)     : 930.446
+Toplam bekleme     : 23024
+Toplam bloke (ms)  : 25880.926
+Ort. bekleme (ms)  : 1.124
+Deadlock sayısı    : 0
+Deadlock / dk      : 0.000
+========================
+configs/experiment2.txt tamamlandı (20 çalışan). Sonuç: results/run-VFEYok/2.csv
+KİLİTLENME (DEADLOCK): C1 -> [B] -> C2 -> [A] -> C1
+
+=== Performans Özeti ===
+Süre (sn)          : 60.000
+Toplam üretim      : 24258
+Toplam tüketim     : 24248
+Verim (öğe/sn)     : 404.130
+Toplam bekleme     : 24861
+Toplam bloke (ms)  : 102728.431
+Ort. bekleme (ms)  : 4.132
+Deadlock sayısı    : 1
+Deadlock / dk      : 1.000
+========================
+configs/experiment3.txt tamamlandı (9 çalışan). Sonuç: results/run-VFEYok/3.csv
+
+=== Performans Özeti ===
+Süre (sn)          : 60.000
+Toplam üretim      : 4731
+Toplam tüketim     : 4730
+Verim (öğe/sn)     : 78.833
+Toplam bekleme     : 5154
+Toplam bloke (ms)  : 550119.996
+Ort. bekleme (ms)  : 106.737
+Deadlock sayısı    : 0
+Deadlock / dk      : 0.000
+========================
+configs/experiment4.txt tamamlandı (14 çalışan). Sonuç: results/run-VFEYok/4.csv
+
+=== Performans Özeti ===
+Süre (sn)          : 60.000
+Toplam üretim      : 3568
+Toplam tüketim     : 3568
+Verim (öğe/sn)     : 59.466
+Toplam bekleme     : 3929
+Toplam bloke (ms)  : 561739.832
+Ort. bekleme (ms)  : 142.973
+Deadlock sayısı    : 0
+Deadlock / dk      : 0.000
+========================
+configs/experiment5.txt tamamlandı (12 çalışan). Sonuç: results/run-VFEYok/5.csv
