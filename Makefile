@@ -24,6 +24,12 @@ lifecycle: tests/doubles.c $(CORE) $(HEADERS)
 
 test: configcheck lifecycle
 	sh tests/run.sh
+ifeq ($(words $(wildcard $(TEAM))),6)
+	$(MAKE) simulator
+	sh tests/thread-system/run.sh
+	sh tests/deadlock-metrics/run.sh
+	sh tests/integration.sh
+endif
 
 experiments: simulator
 	sh scripts/experiments.sh
