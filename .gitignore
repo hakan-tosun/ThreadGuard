@@ -1,0 +1,5 @@
+/simulator
+/configcheck
+/lifecycle
+/results/
+*.o
